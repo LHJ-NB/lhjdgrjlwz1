@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>李昊锦 · 个人简历</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Space Grotesk"', '-apple-system', 'BlinkMacSystemFont', '"PingFang SC"', '"Hiragino Sans GB"', '"Microsoft YaHei"', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-up': 'fadeUp 0.5s ease-out',
+                        'wiggle': 'wiggle 0.3s ease-in-out',
+                    },
+                    keyframes: {
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(16px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(-1deg)' },
+                            '50%': { transform: 'rotate(1deg)' },
+                        },
+                    },
+                },
+            },
+        }
+    </script>
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+        body {
+            font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background-color: #FFFDF0;
+            background-image: radial-gradient(circle, #000 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: #1a1a1a;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .brutal-card {
+            background: #fff;
+            border: 3px solid #000;
+            box-shadow: 6px 6px 0px 0px #000;
+            transition: box-shadow 0.15s ease, transform 0.15s ease;
+        }
+        .brutal-card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 10px 10px 0px 0px #000;
+        }
+
+        .brutal-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.5rem;
+            font-weight: 700;
+            font-size: 0.85rem;
+            border: 3px solid #000;
+            box-shadow: 4px 4px 0px 0px #000;
+            cursor: pointer;
+            transition: box-shadow 0.1s ease, transform 0.1s ease;
+            user-select: none;
+            text-decoration: none;
+            color: #000;
+        }
+        .brutal-btn:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px 0px #000;
+        }
+        .brutal-btn:active {
+            transform: translate(4px, 4px);
+            box-shadow: 0px 0px 0px 0px #000;
+        }
+
+        .sticker {
+            display: inline-block;
+            padding: 0.3rem 0.85rem;
+            font-weight: 700;
+            font-size: 0.72rem;
+            border: 2.5px solid #000;
+            box-shadow: 3px 3px 0px 0px #000;
+            white-space: nowrap;
+        }
+        .sticker:nth-child(odd) { transform: rotate(-1.5deg); }
+        .sticker:nth-child(even) { transform: rotate(2deg); }
+        .sticker:nth-child(3n) { transform: rotate(-2deg); }
+        .sticker:nth-child(5n+1) { transform: rotate(2.5deg); }
+        .sticker:nth-child(7n+3) { transform: rotate(-0.8deg); }
+
+        .stat-card {
+            background: #fff;
+            border: 3px solid #000;
+            box-shadow: 5px 5px 0px 0px #000;
+            transition: box-shadow 0.15s ease, transform 0.15s ease;
+            text-align: center;
+            padding: 1.5rem 1rem;
+        }
+        .stat-card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0px 0px #000;
+        }
+
+        .brutal-progress {
+            height: 10px;
+            background: #f0f0f0;
+            border: 2px solid #000;
+            border-radius: 0;
+        }
+        .brutal-progress-fill {
+            height: 100%;
+            background: #A3E635;
+        }
+
+        .cert-img-wrap {
+            aspect-ratio: 4/3;
+            overflow: hidden;
+            border: 3px solid #000;
+            background: #f5f5f5;
+        }
+        .cert-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .cert-item:hover .cert-img-wrap img {
+            transform: scale(1.06);
+        }
+        .cert-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            background: #f5f5f5;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(255, 253, 240, 0.95);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 2rem;
+            cursor: pointer;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-content { max-width: 90vw; max-height: 90vh; position: relative; cursor: default; }
+        .modal-content img {
+            max-width: 100%;
+            max-height: 85vh;
+            border: 3px solid #000;
+            box-shadow: 8px 8px 0px 0px #000;
+        }
+
+        .toast-enter {
+            animation: toastIn 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+        .toast-leave {
+            animation: toastOut 0.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes toastOut {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(16px); }
+        }
+
+        @media print {
+            body { background: #fff; background-image: none; }
+            .brutal-card, .stat-card, .brutal-btn, .sticker, .cert-img-wrap {
+                box-shadow: none; border: 1px solid #000;
+            }
+            #navbar, #backToTop, #toastContainer, .modal-overlay, .hero-actions { display: none !important; }
+            .sticker { transform: none !important; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            html { scroll-behavior: auto; }
+            .sticker { transform: none !important; }
+        }
+
+        /* ── 游戏弹窗 ── */
+        .game-modal-overlay {
+            position: fixed; inset: 0;
+            background: rgba(255, 253, 240, 0.98);
+            display: none; align-items: center; justify-content: center;
+            z-index: 9999; cursor: pointer;
+        }
+        .game-modal-overlay.active { display: flex; }
+        .game-modal-container {
+            width: 94vw; height: 88vh;
+            border: 4px solid #000;
+            box-shadow: 8px 8px 0px 0px #000;
+            background: #050510; cursor: default;
+            position: relative; overflow: hidden;
+        }
+        .game-modal-close {
+            position: absolute; top: 12px; right: 12px; z-index: 10001;
+            width: 40px; height: 40px;
+            border: 3px solid #000;
+            background: #FDE047;
+            box-shadow: 3px 3px 0px 0px #000;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 900; font-size: 1.1rem; cursor: pointer;
+            transition: box-shadow 0.1s ease, transform 0.1s ease;
+        }
+        .game-modal-close:hover { transform: translate(1px, 1px); box-shadow: 1px 1px 0px 0px #000; }
+        .game-modal-close:active { transform: translate(3px, 3px); box-shadow: 0px 0px 0px 0px #000; }
+        .game-modal-container iframe { width: 100%; height: 100%; border: none; }
+
+        /* ── 游戏预览卡片 ── */
+        .game-preview {
+            aspect-ratio: 16/9; overflow: hidden;
+            border: 3px solid #000; background: #050510; position: relative;
+        }
+        .game-preview iframe {
+            width: 130%; height: 130%; border: none;
+            transform: scale(0.77); transform-origin: top left; pointer-events: none;
+        }
+        .game-preview-overlay {
+            position: absolute; inset: 0;
+            background: rgba(5, 5, 16, 0.15);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: background 0.2s;
+        }
+        .game-preview-overlay:hover { background: rgba(5, 5, 16, 0.35); }
+        .game-preview-overlay span {
+            border: 3px solid #000; background: #A3E635;
+            box-shadow: 4px 4px 0px 0px #000;
+            padding: 0.6rem 1.5rem; font-weight: 900; font-size: 0.85rem; color: #000;
+            transition: box-shadow 0.1s ease, transform 0.1s ease;
+        }
+        .game-preview-overlay:hover span { transform: translate(2px, 2px); box-shadow: 2px 2px 0px 0px #000; }
+
+        /* ── 3D 深度轮播 ── */
+        .dc-root {
+            position: relative; width: 100%; height: 660px;
+            overflow: hidden; cursor: grab; user-select: none;
+            -webkit-user-select: none; touch-action: pan-y;
+            outline: none;
+        }
+        .dc-root:active { cursor: grabbing; }
+        .dc-stage {
+            position: absolute; inset: 0;
+            perspective: 1400px; perspective-origin: 50% 50%;
+        }
+        .dc-card {
+            position: absolute; top: 50%; left: 50%;
+            will-change: transform, opacity, filter;
+            border: 3px solid #000;
+            box-shadow: 6px 6px 0px 0px #000;
+            overflow: hidden; background: #fff;
+            transition: box-shadow 0.2s;
+        }
+        .dc-card.is-active { box-shadow: 8px 8px 0px 0px #000; }
+        .dc-img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+        }
+        .dc-tint {
+            position: absolute; inset: 0; pointer-events: none;
+        }
+        .dc-arrow {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            z-index: 100; width: 44px; height: 44px;
+            border: 3px solid #000; background: #FDE047;
+            box-shadow: 4px 4px 0px 0px #000;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: box-shadow 0.1s, transform 0.1s;
+            font-weight: 900;
+        }
+        .dc-arrow:hover { transform: translateY(-50%) translate(2px, 2px); box-shadow: 2px 2px 0px 0px #000; }
+        .dc-arrow:active { transform: translateY(-50%) translate(4px, 4px); box-shadow: 0 0 0 0 #000; }
+        .dc-arrow--prev { left: 12px; }
+        .dc-arrow--next { right: 12px; }
+        .dc-dots {
+            position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+            display: flex; gap: 8px; z-index: 100;
+        }
+        .dc-dot {
+            width: 12px; height: 12px; border: 2px solid #000;
+            background: #fff; cursor: pointer;
+            box-shadow: 2px 2px 0px 0px #000;
+            transition: background 0.2s, box-shadow 0.1s, transform 0.1s;
+            padding: 0;
+        }
+        .dc-dot.is-active { background: #A3E635; }
+        .dc-dot:hover { transform: translate(1px, 1px); box-shadow: 1px 1px 0px 0px #000; }
+        .dc-dot:active { transform: translate(2px, 2px); box-shadow: 0 0 0 0 #000; }
+        .dc-label {
+            position: absolute; bottom: 52px; left: 50%; transform: translateX(-50%);
+            z-index: 100; pointer-events: none;
+            border: 2px solid #000; background: #FFFDF0;
+            box-shadow: 3px 3px 0px 0px #000;
+            padding: 4px 12px; font-weight: 900; font-size: 0.75rem;
+            white-space: nowrap; transition: opacity 0.2s;
+        }
+        @media (max-width: 640px) {
+            .dc-root { height: 400px; }
+            .dc-arrow { width: 36px; height: 36px; }
+        }
+    </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+<body>
+
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-[1000] bg-[#FFFDF0] border-b-[3px] border-black">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
+            <a href="#hero" class="text-xl font-black text-black tracking-tight select-none">李昊锦<span class="text-[#A3E635]">.</span></a>
+            <nav class="hidden md:flex items-center gap-0" aria-label="主导航">
+                <a href="#hero" class="nav-link px-4 py-2 text-sm font-bold text-black hover:bg-[#A3E635] transition-colors">首页</a>
+                <a href="#highlights" class="nav-link px-4 py-2 text-sm font-bold text-black hover:bg-[#FDE047] transition-colors">亮点</a>
+                <a href="#work-experience" class="nav-link px-4 py-2 text-sm font-bold text-black hover:bg-[#C084FC] transition-colors">经历</a>
+                <a href="#projects" class="nav-link px-4 py-2 text-sm font-bold text-black hover:bg-[#38BDF8] transition-colors">项目</a>
+                <a href="#skills" class="nav-link px-4 py-2 text-sm font-bold text-black hover:bg-[#A3E635] transition-colors">技能</a>
+                <a href="#game-project" class="nav-link px-4 py-2 text-sm font-bold text-black hover:bg-[#C084FC] transition-colors">游戏</a>
+                <a href="#awards" class="nav-link px-4 py-2 text-sm font-bold text-black hover:bg-[#FDE047] transition-colors">证书</a>
+            </nav>
+            <div class="flex items-center gap-2">
+                <button id="printBtn" class="w-9 h-9 flex items-center justify-center border-2 border-black bg-white font-bold hover:bg-[#FDE047] transition-colors active:translate-x-0.5 active:translate-y-0.5" title="打印" aria-label="打印">
+                    <i class="ri-printer-line text-lg"></i>
+                </button>
+                <button id="mobileMenuBtn" class="md:hidden w-9 h-9 flex items-center justify-center border-2 border-black bg-white font-bold hover:bg-[#A3E635] transition-colors active:translate-x-0.5 active:translate-y-0.5" aria-label="菜单">
+                    <i class="ri-menu-line text-lg"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobileMenu" class="md:hidden hidden border-t-[3px] border-black">
+            <nav class="flex flex-col bg-[#FFFDF0]">
+                <a href="#hero" class="mobile-nav-link px-5 py-3 text-sm font-bold text-black border-b-2 border-black hover:bg-[#A3E635]">首页</a>
+                <a href="#highlights" class="mobile-nav-link px-5 py-3 text-sm font-bold text-black border-b-2 border-black hover:bg-[#FDE047]">亮点</a>
+                <a href="#work-experience" class="mobile-nav-link px-5 py-3 text-sm font-bold text-black border-b-2 border-black hover:bg-[#C084FC]">经历</a>
+                <a href="#projects" class="mobile-nav-link px-5 py-3 text-sm font-bold text-black border-b-2 border-black hover:bg-[#38BDF8]">项目</a>
+                <a href="#skills" class="mobile-nav-link px-5 py-3 text-sm font-bold text-black border-b-2 border-black hover:bg-[#A3E635]">技能</a>
+                <a href="#game-project" class="mobile-nav-link px-5 py-3 text-sm font-bold text-black border-b-2 border-black hover:bg-[#C084FC]">游戏</a>
+                <a href="#awards" class="mobile-nav-link px-5 py-3 text-sm font-bold text-black hover:bg-[#FDE047]">证书</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero" class="pt-28 pb-16 sm:pt-32 sm:pb-20">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+            <div class="mb-6 inline-block">
+                <div class="w-28 h-28 sm:w-32 sm:h-32 mx-auto border-[3px] border-black shadow-[5px_5px_0px_0px_#000] overflow-hidden bg-[#A3E635]">
+                    <img src="头像.jpg" alt="李昊锦头像" class="w-full h-full object-cover"
+                         onerror="this.style.display='none';document.getElementById('avf').style.display='flex';">
+                    <div id="avf" class="w-full h-full hidden items-center justify-center text-3xl font-black text-black">李</div>
+                </div>
+            </div>
+            <h1 class="text-5xl sm:text-7xl font-black text-black tracking-tight leading-none mb-3">李昊锦</h1>
+            <div class="inline-block bg-[#A3E635] border-[3px] border-black shadow-[4px_4px_0px_0px_#000] px-4 py-1.5 mb-4">
+                <p class="text-base sm:text-lg font-black text-black">人工智能训练师 / 软件工程方向实习生</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5 text-sm font-bold text-black mb-4">
+                <a href="tel:15534190998" class="inline-flex items-center gap-1.5 hover:underline underline-offset-4 decoration-2">
+                    <i class="ri-phone-line"></i> 15534190998
+                </a>
+                <span class="text-black/30">|</span>
+                <a href="mailto:3939721383@qq.com" class="inline-flex items-center gap-1.5 hover:underline underline-offset-4 decoration-2">
+                    <i class="ri-mail-line"></i> 3939721383@qq.com
+                </a>
+                <span class="text-black/30">|</span>
+                <span class="inline-flex items-center gap-1.5">
+                    <i class="ri-map-pin-line"></i> 山西·长治
+                </span>
+            </div>
+            <p class="text-black/70 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto mb-5 font-medium">
+                具备扎实的软件工程基础与人工智能训练实战经验，熟悉智能客服意图识别与语料标注。高中阶段连续3年担任班长，展现出优秀的组织协调、团队管理与项目推进能力，多次在体育竞技中获奖，具备较强抗压能力与团队协作精神。
+            </p>
+            <div class="flex flex-wrap justify-center gap-2 mb-6">
+                <span class="sticker bg-[#A3E635]"><i class="ri-brain-line mr-1"></i>人工智能训练师</span>
+                <span class="sticker bg-[#FDE047]"><i class="ri-code-s-slash-line mr-1"></i>Python基础</span>
+                <span class="sticker bg-[#38BDF8]"><i class="ri-bar-chart-line mr-1"></i>数据分析</span>
+                <span class="sticker bg-[#C084FC]"><i class="ri-team-line mr-1"></i>组织管理</span>
+                <span class="sticker bg-[#A3E635]"><i class="ri-trophy-line mr-1"></i>羽毛球/铅球</span>
+            </div>
+            <div class="hero-actions flex flex-wrap justify-center gap-3">
+                <a href="mailto:3939721383@qq.com" class="brutal-btn bg-[#A3E635]"><i class="ri-send-plane-line"></i> 邮件联系</a>
+                <button id="copyEmailBtn" class="brutal-btn bg-white"><i class="ri-file-copy-line"></i> 复制邮箱</button>
+                <a href="tel:15534190998" class="brutal-btn bg-[#FDE047]"><i class="ri-phone-line"></i> 拨打电话</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="highlights" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div class="flex items-center gap-3 mb-8">
+            <i class="ri-sparkling-line text-3xl text-black"></i>
+            <h2 class="text-3xl sm:text-4xl font-black text-black">亮点成果</h2>
+            <div class="flex-1 h-[3px] bg-black"></div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+            <div class="stat-card bg-[#A3E635]"><div class="text-4xl sm:text-5xl font-black text-black mb-1">95%</div><p class="text-xs font-bold text-black/70">班级活动参与率</p></div>
+            <div class="stat-card bg-[#FDE047]"><div class="text-4xl sm:text-5xl font-black text-black mb-1">97%</div><p class="text-xs font-bold text-black/70">作业按时提交率</p></div>
+            <div class="stat-card bg-[#38BDF8]"><div class="text-4xl sm:text-5xl font-black text-black mb-1">90%+</div><p class="text-xs font-bold text-black/70">AI问答准确率</p></div>
+            <div class="stat-card bg-[#C084FC]"><div class="text-4xl sm:text-5xl font-black text-black mb-1">15%</div><p class="text-xs font-bold text-black/70">AI响应准确率提升</p></div>
+            <div class="stat-card bg-white col-span-2 sm:col-span-3 lg:col-span-1"><div class="text-4xl sm:text-5xl font-black text-black mb-1">3年</div><p class="text-xs font-bold text-black/70">班长管理经验</p></div>
+        </div>
+    </section>
+
+    <section id="work-experience" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div class="flex items-center gap-3 mb-8">
+            <i class="ri-briefcase-line text-3xl text-black"></i>
+            <h2 class="text-3xl sm:text-4xl font-black text-black">工作经历</h2>
+            <div class="flex-1 h-[3px] bg-black"></div>
+        </div>
+        <div class="brutal-card p-5 sm:p-8">
+            <div class="border-l-[4px] border-black pl-5">
+                <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 mb-3">
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-black text-black">长治市第二中学 | 班长（校园管理实践）</h3>
+                        <div class="inline-block bg-[#C084FC] border-2 border-black px-3 py-0.5 mt-1 sticker"><span class="text-xs font-bold text-black">班长</span></div>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 text-sm font-bold text-black/60 whitespace-nowrap"><i class="ri-calendar-line"></i> 2023.09 - 2026.06</span>
+                </div>
+                <ul class="space-y-2.5 mt-4">
+                    <li class="flex gap-2 text-sm font-medium text-black/80 leading-relaxed"><span class="text-[#A3E635] mt-1 flex-shrink-0 font-black">▸</span><span>统筹班级50+人日常管理，制定班级制度与班委分工，连续3年班级量化考核稳居年级前3，获"优秀班干部"荣誉证书</span></li>
+                    <li class="flex gap-2 text-sm font-medium text-black/80 leading-relaxed"><span class="text-[#FDE047] mt-1 flex-shrink-0 font-black">▸</span><span>主导组织班会、运动会、文艺汇演等20+场集体活动，班级活动参与率提升至95%，显著增强班级凝聚力</span></li>
+                    <li class="flex gap-2 text-sm font-medium text-black/80 leading-relaxed"><span class="text-[#38BDF8] mt-1 flex-shrink-0 font-black">▸</span><span>搭建师生沟通反馈机制，累计收集并推动解决同学学习、生活诉求40+条，班级整体满意度提升30%</span></li>
+                    <li class="flex gap-2 text-sm font-medium text-black/80 leading-relaxed"><span class="text-[#C084FC] mt-1 flex-shrink-0 font-black">▸</span><span>协助班主任推进学风建设，建立学习互助小组，班级整体成绩年级排名提升5位</span></li>
+                </ul>
+                <div class="flex flex-wrap gap-2 mt-4">
+                    <span class="sticker bg-[#A3E635]">组织管理</span><span class="sticker bg-[#FDE047]">团队领导</span><span class="sticker bg-[#C084FC]">沟通协调</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div class="flex items-center gap-3 mb-8">
+            <i class="ri-folder-line text-3xl text-black"></i>
+            <h2 class="text-3xl sm:text-4xl font-black text-black">项目经历</h2>
+            <div class="flex-1 h-[3px] bg-black"></div>
+        </div>
+        <div class="space-y-5">
+            <div class="brutal-card p-5 sm:p-8">
+                <div class="border-l-[4px] border-[#A3E635] pl-5">
+                    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 mb-3">
+                        <div><h3 class="text-xl sm:text-2xl font-black text-black">达摩院智能客服"人工智能训练师"培训项目</h3><div class="inline-block bg-[#A3E635] border-2 border-black px-3 py-0.5 mt-1 sticker"><span class="text-xs font-bold text-black">项目学员</span></div></div>
+                        <span class="inline-flex items-center gap-1.5 text-sm font-bold text-black/60 whitespace-nowrap"><i class="ri-calendar-line"></i> 2026.07 - 2026.08</span>
+                    </div>
+                    <ul class="space-y-2.5 mt-4">
+                        <li class="flex gap-2 text-sm font-medium text-black/80 leading-relaxed"><span class="text-[#A3E635] mt-1 flex-shrink-0 font-black">▸</span><span>完成达摩院初级与高级培训课程共80+课时，通过理论及实操考核，获得"人工智能训练师"初级/高级认证证书</span></li>
+                        <li class="flex gap-2 text-sm font-medium text-black/80 leading-relaxed"><span class="text-[#FDE047] mt-1 flex-shrink-0 font-black">▸</span><span>参与真实客服对话语料标注与清洗，处理200+条对话数据，构建覆盖售后咨询、退款、物流等8大场景的意图分类体系</span></li>
+                        <li class="flex gap-2 text-sm font-medium text-black/80 leading-relaxed"><span class="text-[#38BDF8] mt-1 flex-shrink-0 font-black">▸</span><span>独立设计并优化智能客服对话流程，搭建知识库问答对150+组，通过意图识别与槽位填充，模拟测试问答准确率提升至90%以上</span></li>
+                        <li class="flex gap-2 text-sm font-medium text-black/80 leading-relaxed"><span class="text-[#C084FC] mt-1 flex-shrink-0 font-black">▸</span><span>使用达摩院训练平台进行模型训练与评测，针对错误案例迭代优化badcase 20+个，整体响应准确率提升15%</span></li>
+                    </ul>
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        <span class="sticker bg-[#A3E635]">AI训练</span><span class="sticker bg-[#38BDF8]">语料标注</span><span class="sticker bg-[#FDE047]">对话流程</span><span class="sticker bg-[#C084FC]">知识库</span>
+                    </div>
+                </div>
+            </div>
+            <div class="brutal-card p-5 sm:p-8">
+                <div class="border-l-[4px] border-[#FDE047] pl-5">
+                    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 mb-3">
+                        <div><h3 class="text-xl sm:text-2xl font-black text-black">班级学风建设与小组互助项目</h3><div class="inline-block bg-[#FDE047] border-2 border-black px-3 py-0.5 mt-1 sticker"><span class="text-xs font-bold text-black">项目负责人</span></div></div>
+                        <span class="inline-flex items-center gap-1.5 text-sm font-bold text-black/60 whitespace-nowrap"><i class="ri-calendar-line"></i> 2024.09 - 2025.06</span>
+                    </div>
+                    <ul class="space-y-2.5 mt-4">
+                        <li class="flex gap-2 text-sm font-medium text-black/80 leading-relaxed"><span class="text-[#FDE047] mt-1 flex-shrink-0 font-black">▸</span><span>针对班级晚自习效率不高的问题，设计"小组互助 + 每日打卡"学习机制，将班级划分为8个学习小组，设立积分排名与周反馈制度</span></li>
+                        <li class="flex gap-2 text-sm font-medium text-black/80 leading-relaxed"><span class="text-[#A3E635] mt-1 flex-shrink-0 font-black">▸</span><span>项目落地后，班级自习纪律评分提升约20%，作业按时提交率从85%提升至97%，班级平均成绩年级排名上升3个位次</span></li>
+                        <li class="flex gap-2 text-sm font-medium text-black/80 leading-relaxed"><span class="text-[#38BDF8] mt-1 flex-shrink-0 font-black">▸</span><span>每月组织小组长复盘会，动态调整学习计划与激励方案，该模式被年级其他班级借鉴推广</span></li>
+                    </ul>
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        <span class="sticker bg-[#FDE047]">学习机制设计</span><span class="sticker bg-[#A3E635]">团队协作</span><span class="sticker bg-[#C084FC]">复盘优化</span>
+                    </div>
+                </div>
+            </div>
+            <div class="brutal-card p-5 sm:p-8">
+                <div class="border-l-[4px] border-[#38BDF8] pl-5">
+                    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 mb-3">
+                        <div><h3 class="text-xl sm:text-2xl font-black text-black">校园体育竞赛与羽毛球双打项目</h3><div class="inline-block bg-[#38BDF8] border-2 border-black px-3 py-0.5 mt-1 sticker"><span class="text-xs font-bold text-black">核心队员 / 组织者</span></div></div>
+                        <span class="inline-flex items-center gap-1.5 text-sm font-bold text-black/60 whitespace-nowrap"><i class="ri-calendar-line"></i> 2024.03 - 2025.05</span>
+                    </div>
+                    <ul class="space-y-2.5 mt-4">
+                        <li class="flex gap-2 text-sm font-medium text-black/80 leading-relaxed"><span class="text-[#38BDF8] mt-1 flex-shrink-0 font-black">▸</span><span>作为羽毛球男双核心队员，赛前制定并执行每周3次训练计划，协调搭档配合与场地资源，最终获得校运会男子羽毛球双打第二名</span></li>
+                        <li class="flex gap-2 text-sm font-medium text-black/80 leading-relaxed"><span class="text-[#A3E635] mt-1 flex-shrink-0 font-black">▸</span><span>代表学校参加首届长治市太行二中高校杯羽毛球联谊赛，在多校竞争中取得男子双打第三名</span></li>
+                        <li class="flex gap-2 text-sm font-medium text-black/80 leading-relaxed"><span class="text-[#C084FC] mt-1 flex-shrink-0 font-black">▸</span><span>同步参与铅球项目，制定力量与技巧训练方案，获得校运会男子铅球第二名；通过竞技体育有效提升抗压与团队协作能力</span></li>
+                    </ul>
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        <span class="sticker bg-[#38BDF8]">羽毛球</span><span class="sticker bg-[#FDE047]">铅球</span><span class="sticker bg-[#A3E635]">团队协作</span>
+                    </div>
+                </div>
+            </div>
+            <div class="brutal-card p-5 sm:p-8">
+                <div class="border-l-[4px] border-[#A3E635] pl-5">
+                    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 mb-3">
+                        <div><h3 class="text-xl sm:text-2xl font-black text-black">AI与大模型技能认证集</h3><div class="inline-block bg-[#A3E635] border-2 border-black px-3 py-0.5 mt-1 sticker"><span class="text-xs font-bold text-black">独立学习者</span></div></div>
+                        <span class="inline-flex items-center gap-1.5 text-sm font-bold text-black/60 whitespace-nowrap"><i class="ri-calendar-line"></i> 2026.08</span>
+                    </div>
+                    <ul class="space-y-2.5 mt-4">
+                        <li class="flex gap-2 text-sm font-medium text-black/80 leading-relaxed"><span class="text-[#A3E635] mt-1 flex-shrink-0 font-black">▸</span><span>完成阿里云Apsara Clouder系列6项认证：Spring AI应用开发、PAI ArtLab AIGC设计、大模型内容生产、VISION AI设计（入门/进阶）、RAG应用构建及优化</span></li>
+                        <li class="flex gap-2 text-sm font-medium text-black/80 leading-relaxed"><span class="text-[#FDE047] mt-1 flex-shrink-0 font-black">▸</span><span>完成华为云微认证系列4项：AI海报设计、CodeArts实战速成、Prompt工程、AI语音识别计算器</span></li>
+                        <li class="flex gap-2 text-sm font-medium text-black/80 leading-relaxed"><span class="text-[#38BDF8] mt-1 flex-shrink-0 font-black">▸</span><span>完成科大讯飞AI大学堂4项认证：Prompt工程师、AI大学堂通用认证、RAG工程师、微调工程师</span></li>
+                        <li class="flex gap-2 text-sm font-medium text-black/80 leading-relaxed"><span class="text-[#C084FC] mt-1 flex-shrink-0 font-black">▸</span><span>累计获得14+项云平台与AI技能认证，覆盖大模型应用开发、Prompt Engineering、RAG架构、AIGC设计等前沿领域</span></li>
+                    </ul>
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        <span class="sticker bg-[#A3E635]">大模型</span><span class="sticker bg-[#38BDF8]">Prompt Engineering</span><span class="sticker bg-[#FDE047]">RAG</span><span class="sticker bg-[#C084FC]">AIGC</span><span class="sticker bg-[#A3E635]">Spring AI</span>
+                    </div>
+                </div>
+            </div>
+            <div class="brutal-card p-5 sm:p-8">
+                <div class="border-l-[4px] border-[#C084FC] pl-5">
+                    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 mb-3">
+                        <div><h3 class="text-xl sm:text-2xl font-black text-black">AI+数据与编程能力认证</h3><div class="inline-block bg-[#C084FC] border-2 border-black px-3 py-0.5 mt-1 sticker"><span class="text-xs font-bold text-black">独立学习者</span></div></div>
+                        <span class="inline-flex items-center gap-1.5 text-sm font-bold text-black/60 whitespace-nowrap"><i class="ri-calendar-line"></i> 2026.08</span>
+                    </div>
+                    <ul class="space-y-2.5 mt-4">
+                        <li class="flex gap-2 text-sm font-medium text-black/80 leading-relaxed"><span class="text-[#C084FC] mt-1 flex-shrink-0 font-black">▸</span><span>完成Datawhale联合多家企业发布的7项认证：大模型开发工程师（浪潮信息）、LLM微调工程师（科大讯飞×讯飞星辰）、AI+编程（豆包MarsCode）、AI+数据分析（商汤×小浣熊）、LLM Engineer（趋动云×HAAI）等</span></li>
+                        <li class="flex gap-2 text-sm font-medium text-black/80 leading-relaxed"><span class="text-[#A3E635] mt-1 flex-shrink-0 font-black">▸</span><span>完成AI4S Cup - Python基础能力认证（北京科学智能研究院/深势科技），具备Python编程与科学计算基础能力</span></li>
+                        <li class="flex gap-2 text-sm font-medium text-black/80 leading-relaxed"><span class="text-[#FDE047] mt-1 flex-shrink-0 font-black">▸</span><span>通过Datawhale与ModelScope魔搭社区、蚂蚁集团百宝箱等平台的联合认证，具备AI模型开发与社区协作实践经验</span></li>
+                        <li class="flex gap-2 text-sm font-medium text-black/80 leading-relaxed"><span class="text-[#38BDF8] mt-1 flex-shrink-0 font-black">▸</span><span>累计获得12+项数据分析与编程能力认证，涵盖Python、LLM开发、Fine-tuning、数据分析等核心技能</span></li>
+                    </ul>
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        <span class="sticker bg-[#C084FC]">Python</span><span class="sticker bg-[#A3E635]">LLM</span><span class="sticker bg-[#38BDF8]">Fine-tuning</span><span class="sticker bg-[#FDE047]">数据分析</span><span class="sticker bg-[#A3E635]">ModelScope</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div class="flex items-center gap-3 mb-8">
+            <i class="ri-flashlight-line text-3xl text-black"></i>
+            <h2 class="text-3xl sm:text-4xl font-black text-black">技能矩阵</h2>
+            <div class="flex-1 h-[3px] bg-black"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="brutal-card p-5">
+                <div class="inline-flex items-center gap-2 bg-[#A3E635] border-2 border-black px-3 py-1 mb-4"><i class="ri-brain-line"></i><h3 class="text-sm font-black text-black">人工智能训练</h3></div>
+                <div class="space-y-3">
+                    <div><div class="flex justify-between text-xs font-bold text-black mb-1.5"><span>意图识别与语料标注</span><span>85%</span></div><div class="brutal-progress"><div class="brutal-progress-fill" style="width:85%"></div></div></div>
+                    <div><div class="flex justify-between text-xs font-bold text-black mb-1.5"><span>对话流程设计</span><span>80%</span></div><div class="brutal-progress"><div class="brutal-progress-fill" style="width:80%"></div></div></div>
+                    <div><div class="flex justify-between text-xs font-bold text-black mb-1.5"><span>知识库搭建</span><span>85%</span></div><div class="brutal-progress"><div class="brutal-progress-fill" style="width:85%"></div></div></div>
+                    <div><div class="flex justify-between text-xs font-bold text-black mb-1.5"><span>模型评测与badcase优化</span><span>75%</span></div><div class="brutal-progress"><div class="brutal-progress-fill" style="width:75%"></div></div></div>
+                </div>
+            </div>
+            <div class="brutal-card p-5">
+                <div class="inline-flex items-center gap-2 bg-[#FDE047] border-2 border-black px-3 py-1 mb-4"><i class="ri-code-s-slash-line"></i><h3 class="text-sm font-black text-black">编程语言</h3></div>
+                <div class="space-y-3">
+                    <div><div class="flex justify-between text-xs font-bold text-black mb-1.5"><span>Python</span><span>70%</span></div><div class="brutal-progress"><div class="brutal-progress-fill" style="width:70%;background:#FDE047"></div></div></div>
+                    <div><div class="flex justify-between text-xs font-bold text-black mb-1.5"><span>Java</span><span>40%</span></div><div class="brutal-progress"><div class="brutal-progress-fill" style="width:40%;background:#FDE047"></div></div></div>
+                    <div><div class="flex justify-between text-xs font-bold text-black mb-1.5"><span>C语言</span><span>45%</span></div><div class="brutal-progress"><div class="brutal-progress-fill" style="width:45%;background:#FDE047"></div></div></div>
+                    <div><div class="flex justify-between text-xs font-bold text-black mb-1.5"><span>数据结构与算法</span><span>50%</span></div><div class="brutal-progress"><div class="brutal-progress-fill" style="width:50%;background:#FDE047"></div></div></div>
+                </div>
+            </div>
+            <div class="brutal-card p-5">
+                <div class="inline-flex items-center gap-2 bg-[#38BDF8] border-2 border-black px-3 py-1 mb-4"><i class="ri-tools-line"></i><h3 class="text-sm font-black text-black">工具与软件</h3></div>
+                <div class="space-y-3">
+                    <div><div class="flex justify-between text-xs font-bold text-black mb-1.5"><span>Word/Excel/PPT</span><span>85%</span></div><div class="brutal-progress"><div class="brutal-progress-fill" style="width:85%;background:#38BDF8"></div></div></div>
+                    <div><div class="flex justify-between text-xs font-bold text-black mb-1.5"><span>飞书/钉钉</span><span>80%</span></div><div class="brutal-progress"><div class="brutal-progress-fill" style="width:80%;background:#38BDF8"></div></div></div>
+                    <div><div class="flex justify-between text-xs font-bold text-black mb-1.5"><span>Excel数据分析</span><span>75%</span></div><div class="brutal-progress"><div class="brutal-progress-fill" style="width:75%;background:#38BDF8"></div></div></div>
+                    <div><div class="flex justify-between text-xs font-bold text-black mb-1.5"><span>GitHub/LinkedIn</span><span>30%</span></div><div class="brutal-progress"><div class="brutal-progress-fill" style="width:30%;background:#38BDF8"></div></div></div>
+                </div>
+            </div>
+            <div class="brutal-card p-5">
+                <div class="inline-flex items-center gap-2 bg-[#C084FC] border-2 border-black px-3 py-1 mb-4"><i class="ri-team-line"></i><h3 class="text-sm font-black text-black">通用能力</h3></div>
+                <div class="space-y-3">
+                    <div><div class="flex justify-between text-xs font-bold text-black mb-1.5"><span>组织管理</span><span>90%</span></div><div class="brutal-progress"><div class="brutal-progress-fill" style="width:90%;background:#C084FC"></div></div></div>
+                    <div><div class="flex justify-between text-xs font-bold text-black mb-1.5"><span>团队协作</span><span>85%</span></div><div class="brutal-progress"><div class="brutal-progress-fill" style="width:85%;background:#C084FC"></div></div></div>
+                    <div><div class="flex justify-between text-xs font-bold text-black mb-1.5"><span>活动策划</span><span>80%</span></div><div class="brutal-progress"><div class="brutal-progress-fill" style="width:80%;background:#C084FC"></div></div></div>
+                    <div><div class="flex justify-between text-xs font-bold text-black mb-1.5"><span>抗压能力</span><span>85%</span></div><div class="brutal-progress"><div class="brutal-progress-fill" style="width:85%;background:#C084FC"></div></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════ 个人项目 ════════════════ -->
+    <section id="game-project" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div class="flex items-center gap-3 mb-8">
+            <i class="ri-gamepad-line text-3xl text-black"></i>
+            <h2 class="text-3xl sm:text-4xl font-black text-black">个人项目</h2>
+            <div class="flex-1 h-[3px] bg-black"></div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+            <div class="lg:col-span-3">
+                <div class="game-preview" id="gamePreview">
+                    <iframe src="https://lhj-nb.github.io/lhjdtkdz/" title="坦克大战预览" scrolling="no"></iframe>
+                    <div class="game-preview-overlay" id="gamePreviewOverlay">
+                        <span><i class="ri-play-fill mr-1"></i> 开始游戏</span>
+                    </div>
+                </div>
+            </div>
+            <div class="brutal-card p-5 sm:p-6 lg:col-span-2 flex flex-col justify-between">
+                <div>
+                    <div class="inline-flex items-center gap-2 bg-[#A3E635] border-2 border-black px-3 py-1 mb-3">
+                        <i class="ri-gamepad-line"></i>
+                        <h3 class="text-sm font-black text-black">坦克大战 · 赛博机甲风暴</h3>
+                    </div>
+                    <p class="text-sm font-medium text-black/70 leading-relaxed mb-4">
+                        基于 HTML5 Canvas 原生 JavaScript 开发的网页版坦克大战游戏。采用赛博朋克视觉风格，包含多关卡、Boss 战、升级系统、粒子特效等完整游戏机制，纯前端实现，零依赖。
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="sticker bg-[#A3E635]">HTML5 Canvas</span>
+                        <span class="sticker bg-[#38BDF8]">Vanilla JS</span>
+                        <span class="sticker bg-[#FDE047]">游戏开发</span>
+                        <span class="sticker bg-[#C084FC]">赛博朋克</span>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2.5">
+                    <button class="brutal-btn bg-[#A3E635]" id="openGameBtn">
+                        <i class="ri-play-fill"></i> 开始游戏
+                    </button>
+                    <a href="https://lhj-nb.github.io/lhjdtkdz/" target="_blank" rel="noopener" class="brutal-btn bg-white">
+                        <i class="ri-external-link-line"></i> 新窗口打开
+                    </a>
+                    <a href="https://lhj-nb.github.io/lhjdtkdz/坦克大战技术文档.md" target="_blank" class="brutal-btn bg-[#FDE047]">
+                        <i class="ri-file-text-line"></i> 技术文档
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div class="flex items-center gap-3 mb-8">
+            <i class="ri-graduation-cap-line text-3xl text-black"></i>
+            <h2 class="text-3xl sm:text-4xl font-black text-black">教育背景</h2>
+            <div class="flex-1 h-[3px] bg-black"></div>
+        </div>
+        <div class="brutal-card p-5 sm:p-8">
+            <div class="space-y-6">
+                <div class="border-l-[4px] border-[#A3E635] pl-5">
+                    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1">
+                        <div><h3 class="text-lg sm:text-xl font-black text-black">山西大学 · 软件工程 · 本科（预计）</h3><p class="text-sm font-medium text-black/70 mt-1">主修课程：数据结构、算法设计、数据库系统、人工智能基础、软件工程等【待补】</p><p class="text-sm font-medium text-black/70 mt-0.5">即将入学，已通过普通高考录取，具备扎实的数理基础与学习能力</p></div>
+                        <span class="inline-flex items-center gap-1.5 text-sm font-bold text-black/60 whitespace-nowrap"><i class="ri-calendar-line"></i> 2026.09 - 2030.06</span>
+                    </div>
+                </div>
+                <div class="border-l-[4px] border-[#FDE047] pl-5">
+                    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1">
+                        <div><h3 class="text-lg sm:text-xl font-black text-black">长治市第二中学 · 高中</h3><p class="text-sm font-medium text-black/70 mt-1">担任班长，连续获评校级"优秀班干部""优秀团员"等荣誉称号</p><p class="text-sm font-medium text-black/70 mt-0.5">在校期间兼顾学业与班级管理，具备良好的组织协调与团队领导能力</p></div>
+                        <span class="inline-flex items-center gap-1.5 text-sm font-bold text-black/60 whitespace-nowrap"><i class="ri-calendar-line"></i> 2023.09 - 2026.06</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="awards" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div class="flex items-center gap-3 mb-8">
+            <i class="ri-award-line text-3xl text-black"></i>
+            <h2 class="text-3xl sm:text-4xl font-black text-black">获奖与证书</h2>
+            <div class="flex-1 h-[3px] bg-black"></div>
+        </div>
+        <div class="brutal-card p-5 sm:p-8 mb-6">
+            <ul class="space-y-2.5">
+                <li class="flex gap-2 text-sm font-bold text-black/80 leading-relaxed"><span class="text-[#A3E635] mt-1 flex-shrink-0 font-black">▸</span><span>达摩院人工智能训练师（初级/高级）认证证书 | 2026.08</span></li>
+                <li class="flex gap-2 text-sm font-bold text-black/80 leading-relaxed"><span class="text-[#FDE047] mt-1 flex-shrink-0 font-black">▸</span><span>优秀班干部荣誉证书 | 长治市第二中学 | 高中期间</span></li>
+                <li class="flex gap-2 text-sm font-bold text-black/80 leading-relaxed"><span class="text-[#C084FC] mt-1 flex-shrink-0 font-black">▸</span><span>优秀团员称号 | 共青团长治二中委员会 | 高中期间</span></li>
+                <li class="flex gap-2 text-sm font-bold text-black/80 leading-relaxed"><span class="text-[#38BDF8] mt-1 flex-shrink-0 font-black">▸</span><span>校运会男子铅球第二名 | 长治市第二中学 | 高中期间</span></li>
+                <li class="flex gap-2 text-sm font-bold text-black/80 leading-relaxed"><span class="text-[#A3E635] mt-1 flex-shrink-0 font-black">▸</span><span>校运会男子羽毛球双打第二名 | 长治市第二中学 | 高中期间</span></li>
+                <li class="flex gap-2 text-sm font-bold text-black/80 leading-relaxed"><span class="text-[#FDE047] mt-1 flex-shrink-0 font-black">▸</span><span>首届长治市太行二中高校杯羽毛球联谊赛男子双打第三名 | 高中期间</span></li>
+            </ul>
+        </div>
+        <h3 class="text-xl font-black text-black mb-4 flex items-center gap-2"><i class="ri-image-line"></i> 证书与奖状展示</h3>
+        <div class="dc-root" id="certCarousel" tabindex="0" aria-label="证书轮播" role="group" aria-roledescription="carousel">
+            <div class="dc-stage" id="certStage">
+                <div class="dc-card" data-full="证书.jpg" data-label="羽毛球联谊赛第三名"><img class="dc-img" src="证书.jpg" alt="羽毛球联谊赛证书" draggable="false"><span class="dc-tint" style="background:#05060a"></span></div>
+                <div class="dc-card" data-full="证书1.jpg" data-label="AI训练师（初级）"><img class="dc-img" src="证书1.jpg" alt="AI训练师初级证书" draggable="false"><span class="dc-tint" style="background:#05060a"></span></div>
+                <div class="dc-card" data-full="证书2.jpg" data-label="AI训练师（高级）"><img class="dc-img" src="证书2.jpg" alt="AI训练师高级证书" draggable="false"><span class="dc-tint" style="background:#05060a"></span></div>
+                <div class="dc-card" data-full="团员.jpg" data-label="优秀团员"><img class="dc-img" src="团员.jpg" alt="优秀团员证书" draggable="false"><span class="dc-tint" style="background:#05060a"></span></div>
+                <div class="dc-card" data-full="奖牌.jpg" data-label="铅球/羽毛球奖牌"><img class="dc-img" src="奖牌.jpg" alt="奖牌" draggable="false"><span class="dc-tint" style="background:#05060a"></span></div>
+                <div class="dc-card" data-full="班干部.jpg" data-label="优秀班干部"><img class="dc-img" src="班干部.jpg" alt="优秀班干部证书" draggable="false"><span class="dc-tint" style="background:#05060a"></span></div>
+                <div class="dc-card" data-full="证书3.jpg" data-label="阿里云 · Spring AI入门"><img class="dc-img" src="证书3.jpg" alt="阿里云Spring AI" draggable="false"><span class="dc-tint" style="background:#05060a"></span></div>
+                <div class="dc-card" data-full="证书4.jpg" data-label="华为云 · AI海报设计"><img class="dc-img" src="证书4.jpg" alt="华为云AI海报" draggable="false"><span class="dc-tint" style="background:#05060a"></span></div>
+                <div class="dc-card" data-full="证书5.jpg" data-label="阿里云 · AIGC设计基础"><img class="dc-img" src="证书5.jpg" alt="阿里云AIGC设计" draggable="false"><span class="dc-tint" style="background:#05060a"></span></div>
+                <div class="dc-card" data-full="证书6.jpg" data-label="AI4S Cup · Python认证"><img class="dc-img" src="证书6.jpg" alt="AI4S Python认证" draggable="false"><span class="dc-tint" style="background:#05060a"></span></div>
+                <div class="dc-card" data-full="证书7.jpg" data-label="科大讯飞 · Prompt工程师"><img class="dc-img" src="证书7.jpg" alt="科大讯飞Prompt工程师" draggable="false"><span class="dc-tint" style="background:#05060a"></span></div>
+                <div class="dc-card" data-full="证书8.jpg" data-label="Datawhale · 大模型开发工程师"><img class="dc-img" src="证书8.jpg" alt="Datawhale大模型开发" draggable="false"><span class="dc-tint" style="background:#05060a"></span></div>
+                <div class="dc-card" data-full="证书9.jpg" data-label="华为云 · CodeArts实战"><img class="dc-img" src="证书9.jpg" alt="华为云CodeArts" draggable="false"><span class="dc-tint" style="background:#05060a"></span></div>
+                <div class="dc-card" data-full="证书10.jpg" data-label="阿里云 · 大模型内容生产"><img class="dc-img" src="证书10.jpg" alt="阿里云大模型内容" draggable="false"><span class="dc-tint" style="background:#05060a"></span></div>
+                <div class="dc-card" data-full="证书11.jpg" data-label="华为云微认证"><img class="dc-img" src="证书11.jpg" alt="华为云微认证" draggable="false"><span class="dc-tint" style="background:#05060a"></span></div>
+                <div class="dc-card" data-full="证书12.jpg" data-label="Datawhale · LLM微调工程师"><img class="dc-img" src="证书12.jpg" alt="LLM微调工程师" draggable="false"><span class="dc-tint" style="background:#05060a"></span></div>
+                <div class="dc-card" data-full="证书13.jpg" data-label="科大讯飞 · AI大学堂认证"><img class="dc-img" src="证书13.jpg" alt="科大讯飞AI大学堂" draggable="false"><span class="dc-tint" style="background:#05060a"></span></div>
+                <div class="dc-card" data-full="证书14.jpg" data-label="阿里云 · Apsara Clouder"><img class="dc-img" src="证书14.jpg" alt="阿里云Apsara" draggable="false"><span class="dc-tint" style="background:#05060a"></span></div>
+                <div class="dc-card" data-full="证书15.jpg" data-label="华为云微认证"><img class="dc-img" src="证书15.jpg" alt="华为云微认证" draggable="false"><span class="dc-tint" style="background:#05060a"></span></div>
+                <div class="dc-card" data-full="证书16.jpg" data-label="Datawhale · 讯飞星火认证"><img class="dc-img" src="证书16.jpg" alt="Datawhale讯飞星火" draggable="false"><span class="dc-tint" style="background:#05060a"></span></div>
+                <div class="dc-card" data-full="证书17.jpg" data-label="AI+编程能力认证"><img class="dc-img" src="证书17.jpg" alt="AI+编程能力认证" draggable="false"><span class="dc-tint" style="background:#05060a"></span></div>
+                <div class="dc-card" data-full="证书18.jpg" data-label="Datawhale · 魔搭社区认证"><img class="dc-img" src="证书18.jpg" alt="Datawhale魔搭" draggable="false"><span class="dc-tint" style="background:#05060a"></span></div>
+                <div class="dc-card" data-full="证书19.jpg" data-label="Datawhale · 蚂蚁集团认证"><img class="dc-img" src="证书19.jpg" alt="Datawhale蚂蚁" draggable="false"><span class="dc-tint" style="background:#05060a"></span></div>
+                <div class="dc-card" data-full="证书20.jpg" data-label="AI+数据分析能力认证"><img class="dc-img" src="证书20.jpg" alt="AI+数据分析" draggable="false"><span class="dc-tint" style="background:#05060a"></span></div>
+                <div class="dc-card" data-full="证书21.jpg" data-label="阿里云 · VISION AI设计入门"><img class="dc-img" src="证书21.jpg" alt="阿里云VISION入门" draggable="false"><span class="dc-tint" style="background:#05060a"></span></div>
+                <div class="dc-card" data-full="证书22.jpg" data-label="科大讯飞 · RAG工程师"><img class="dc-img" src="证书22.jpg" alt="科大讯飞RAG工程师" draggable="false"><span class="dc-tint" style="background:#05060a"></span></div>
+                <div class="dc-card" data-full="证书23.jpg" data-label="华为云 · Prompt工程"><img class="dc-img" src="证书23.jpg" alt="华为云Prompt工程" draggable="false"><span class="dc-tint" style="background:#05060a"></span></div>
+                <div class="dc-card" data-full="证书24.jpg" data-label="阿里云 · VISION AI设计进阶"><img class="dc-img" src="证书24.jpg" alt="阿里云VISION进阶" draggable="false"><span class="dc-tint" style="background:#05060a"></span></div>
+                <div class="dc-card" data-full="证书25.jpg" data-label="科大讯飞 · 微调工程师"><img class="dc-img" src="证书25.jpg" alt="科大讯飞微调工程师" draggable="false"><span class="dc-tint" style="background:#05060a"></span></div>
+                <div class="dc-card" data-full="证书26.jpg" data-label="阿里云 · RAG应用构建"><img class="dc-img" src="证书26.jpg" alt="阿里云RAG构建" draggable="false"><span class="dc-tint" style="background:#05060a"></span></div>
+                <div class="dc-card" data-full="证书27.jpg" data-label="Datawhale · LLM Engineer"><img class="dc-img" src="证书27.jpg" alt="LLM Engineer" draggable="false"><span class="dc-tint" style="background:#05060a"></span></div>
+                <div class="dc-card" data-full="证书28.jpg" data-label="华为云 · AI语音识别"><img class="dc-img" src="证书28.jpg" alt="华为云AI语音" draggable="false"><span class="dc-tint" style="background:#05060a"></span></div>
+            </div>
+            <button class="dc-arrow dc-arrow--prev" aria-label="上一张" id="certPrev"><i class="ri-arrow-left-s-line text-xl"></i></button>
+            <button class="dc-arrow dc-arrow--next" aria-label="下一张" id="certNext"><i class="ri-arrow-right-s-line text-xl"></i></button>
+            <div class="dc-dots" id="certDots" role="tablist" aria-label="证书列表"></div>
+            <div class="dc-label" id="certLabel"></div>
+        </div>
+    </section>
+
+    <footer class="text-center py-8 border-t-[3px] border-black bg-[#FFFDF0]">
+        <p class="text-xs font-bold text-black/50">© 2026 李昊锦 · 最后更新：2026年8月</p>
+    </footer>
+
+    <!-- ════════════════ 游戏弹窗 ════════════════ -->
+    <div id="gameModal" class="game-modal-overlay" aria-hidden="true">
+        <div class="game-modal-container">
+            <button id="gameModalClose" class="game-modal-close" aria-label="关闭游戏">
+                <i class="ri-close-line"></i>
+            </button>
+            <iframe id="gameIframe" src="" title="坦克大战" allow="autoplay" scrolling="no"></iframe>
+        </div>
+    </div>
+
+    <button id="backToTop" class="fixed bottom-6 right-6 w-12 h-12 border-[3px] border-black bg-[#A3E635] shadow-[4px_4px_0px_0px_#000] flex items-center justify-center font-black z-[999] opacity-0 translate-y-4 pointer-events-none transition-all duration-200 hover:translate-x-0.5 hover:translate-y-[5px] hover:shadow-[2px_2px_0px_0px_#000] active:translate-x-1 active:translate-y-[7px] active:shadow-none" aria-label="返回顶部">
+        <i class="ri-arrow-up-line text-xl"></i>
+    </button>
+
+    <div id="modal" class="modal-overlay" aria-hidden="true">
+        <div class="modal-content relative">
+            <button id="modalClose" class="absolute -top-12 right-0 w-10 h-10 border-[3px] border-black bg-[#FDE047] shadow-[3px_3px_0px_0px_#000] flex items-center justify-center font-black hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[1px_1px_0px_0px_#000] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all" aria-label="关闭">
+                <i class="ri-close-line text-xl"></i>
+            </button>
+            <img src="" alt="查看大图" id="modalImg" onerror="this.style.display='none';document.getElementById('modalFallback').style.display='flex';">
+            <div id="modalFallback" class="hidden w-64 h-48 border-[3px] border-black bg-white items-center justify-center text-4xl">📄</div>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[3000] pointer-events-none flex flex-col items-center gap-2"></div>
+
+    <script>
+        (function() {
+            if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+            window.scrollTo(0, 0);
+
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuIcon = mobileMenuBtn.querySelector('i');
+            mobileMenuBtn.addEventListener('click', () => {
+                const isOpen = !mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden', isOpen);
+                menuIcon.className = isOpen ? 'ri-menu-line text-lg' : 'ri-close-line text-lg';
+            });
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => { mobileMenu.classList.add('hidden'); menuIcon.className = 'ri-menu-line text-lg'; });
+            });
+
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+            function updateActiveNav() {
+                let current = '';
+                sections.forEach(section => { const st = section.offsetTop - 120; if (window.scrollY >= st) current = section.getAttribute('id'); });
+                [...navLinks, ...mobileNavLinks].forEach(link => {
+                    const isActive = link.getAttribute('href') === '#' + current;
+                    link.style.background = isActive ? '#A3E635' : '';
+                    link.style.color = isActive ? '#000' : '';
+                });
+            }
+
+            const backToTop = document.getElementById('backToTop');
+            function updateBackToTop() {
+                const show = window.scrollY > 500;
+                backToTop.classList.toggle('opacity-0', !show); backToTop.classList.toggle('translate-y-4', !show); backToTop.classList.toggle('pointer-events-none', !show);
+                backToTop.classList.toggle('opacity-100', show); backToTop.classList.toggle('translate-y-0', show); backToTop.classList.toggle('pointer-events-auto', show);
+            }
+            backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+            let ticking = false;
+            window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(() => { updateActiveNav(); updateBackToTop(); ticking = false; }); ticking = true; } });
+
+            const copyBtn = document.getElementById('copyEmailBtn'), email = '3939721383@qq.com', toastContainer = document.getElementById('toastContainer');
+            function showToast(msg, ic) {
+                const t = document.createElement('div');
+                t.className = 'toast-enter border-[3px] border-black bg-[#A3E635] shadow-[4px_4px_0px_0px_#000] px-5 py-2.5 flex items-center gap-2.5 text-sm font-black text-black pointer-events-auto';
+                t.innerHTML = `<i class="${ic}"></i> ${msg}`; toastContainer.appendChild(t);
+                setTimeout(() => { t.classList.remove('toast-enter'); t.classList.add('toast-leave'); t.addEventListener('animationend', () => t.remove()); }, 2200);
+            }
+            copyBtn.addEventListener('click', async () => {
+                try { await navigator.clipboard.writeText(email); showToast('邮箱已复制到剪贴板', 'ri-checkbox-circle-line'); }
+                catch { const ta = document.createElement('textarea'); ta.value = email; ta.style.cssText = 'position:fixed;opacity:0;'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); showToast('邮箱已复制到剪贴板', 'ri-checkbox-circle-line'); }
+            });
+
+            document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+            const modalOverlay = document.getElementById('modal'), modalImg = document.getElementById('modalImg'), modalFallback = document.getElementById('modalFallback'), modalClose = document.getElementById('modalClose');
+            function openModal(src) { modalImg.style.display='block'; modalFallback.style.display='none'; modalImg.src=src; modalOverlay.classList.add('active'); modalOverlay.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
+            function closeModal() { modalOverlay.classList.remove('active'); modalOverlay.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+            document.addEventListener('click', e => { const t = e.target.closest('[data-full]'); if (t) openModal(t.getAttribute('data-full')); });
+            modalClose.addEventListener('click', closeModal);
+            modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) closeModal(); });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape' && modalOverlay.classList.contains('active')) closeModal(); });
+
+            // ── 游戏弹窗 ──
+            const gameModal = document.getElementById('gameModal');
+            const gameIframe = document.getElementById('gameIframe');
+            const gameModalClose = document.getElementById('gameModalClose');
+            const gameUrl = 'https://lhj-nb.github.io/lhjdtkdz/';
+
+            function openGame() {
+                gameIframe.src = gameUrl;
+                gameModal.classList.add('active');
+                gameModal.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeGame() {
+                gameModal.classList.remove('active');
+                gameModal.setAttribute('aria-hidden', 'true');
+                gameIframe.src = '';
+                document.body.style.overflow = '';
+            }
+
+            document.getElementById('openGameBtn').addEventListener('click', openGame);
+            document.getElementById('gamePreviewOverlay').addEventListener('click', openGame);
+            gameModalClose.addEventListener('click', closeGame);
+            gameModal.addEventListener('click', (e) => { if (e.target === gameModal) closeGame(); });
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && gameModal.classList.contains('active')) closeGame(); });
+
+            // ── 3D 深度证书轮播 ──
+            (function initCertCarousel() {
+                const root = document.getElementById('certCarousel');
+                const stage = document.getElementById('certStage');
+                const cards = root.querySelectorAll('.dc-card');
+                const tints = root.querySelectorAll('.dc-tint');
+                const labelEl = document.getElementById('certLabel');
+                const dotsContainer = document.getElementById('certDots');
+                const n = cards.length;
+                if (!n) return;
+
+                const cfg = {
+                    cardW: 620, cardH: 430,
+                    depth: 200, spread: 130, tilt: 20,
+                    visibleCards: 3, falloff: 0.25, blur: 5,
+                    duration: 0.6, ease: 'power3.out'
+                };
+                let pos = 0, focus = 0, scale = 1;
+                let tween = null, drag = null, wheelTimer = null;
+
+                // Build dots
+                const dots = [];
+                for (let i = 0; i < n; i++) {
+                    const dot = document.createElement('button');
+                    dot.type = 'button'; dot.role = 'tab';
+                    dot.className = 'dc-dot';
+                    dot.setAttribute('aria-label', '跳转到第' + (i + 1) + '张');
+                    dot.addEventListener('click', () => setFocus(i, true));
+                    dotsContainer.appendChild(dot);
+                    dots.push(dot);
+                }
+
+                const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
+
+                function layout(p) {
+                    for (let i = 0; i < n; i++) {
+                        const el = cards[i];
+                        let d = i - p;
+                        d = ((d % n) + n) % n;
+                        if (d > n / 2) d -= n;
+                        const back = Math.max(0, d);
+                        const az = Math.abs(d);
+                        const shown = az <= cfg.visibleCards + 0.5;
+                        const tz = -cfg.depth * d;
+                        const tx = cfg.spread * d;
+                        const ry = cfg.tilt * clamp(d, 0, 1);
+                        let opacity = d < 0 ? Math.max(0, 1 + d) : 1;
+                        if (!shown) opacity = 0;
+                        const brightness = Math.max(0.15, 1 - back * cfg.falloff);
+                        const blurPx = cfg.blur > 0 ? Math.min(cfg.blur, (back / Math.max(1, cfg.visibleCards)) * cfg.blur) : 0;
+                        const zi = Math.round(2000 - d * 20);
+                        el.style.transform = `translate(-50%, -50%) scale(${scale}) translateX(${tx.toFixed(2)}px) translateZ(${tz.toFixed(2)}px) rotateY(${ry.toFixed(3)}deg)`;
+                        el.style.opacity = opacity.toFixed(3);
+                        el.style.filter = `brightness(${brightness.toFixed(3)}) blur(${blurPx.toFixed(2)}px)`;
+                        el.style.zIndex = String(zi);
+                        el.style.pointerEvents = shown && opacity > 0.05 ? 'auto' : 'none';
+                        if (tints[i]) tints[i].style.opacity = clamp(back * cfg.falloff * 1.25, 0, 0.86).toFixed(3);
+                    }
+                }
+
+                function updateUI() {
+                    const idx = ((focus % n) + n) % n;
+                    dots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
+                    const cardEl = cards[idx];
+                    if (cardEl) {
+                        labelEl.textContent = cardEl.getAttribute('data-label') || '';
+                        labelEl.style.opacity = '1';
+                    }
+                    cards.forEach((c, i) => c.classList.toggle('is-active', i === idx));
+                }
+
+                function tweenTo(target, animate) {
+                    if (tween) tween.kill();
+                    const proxy = { p: pos };
+                    const dur = animate ? cfg.duration : 0;
+                    tween = gsap.to(proxy, {
+                        p: target, duration: dur, ease: cfg.ease,
+                        onUpdate: () => { pos = proxy.p; layout(pos); },
+                        onComplete: () => { pos = ((pos % n) + n) % n; layout(pos); }
+                    });
+                }
+
+                function setFocus(rawIdx, animate) {
+                    const idx = ((rawIdx % n) + n) % n;
+                    let delta = idx - pos;
+                    delta = ((delta % n) + n) % n;
+                    if (delta > n / 2) delta -= n;
+                    tweenTo(pos + delta, animate);
+                    if (idx !== focus) { focus = idx; updateUI(); }
+                }
+
+                function navigateBy(step) { setFocus(focus + step, true); }
+
+                // Resize
+                const ro = new ResizeObserver(entries => {
+                    const w = entries[0].contentRect.width;
+                    const needed = cfg.cardW + Math.abs(cfg.spread) * 2 + 120;
+                    scale = clamp(w / needed, 0.35, 1);
+                    cfg.cardH = cfg.cardW * 1.3;
+                    cards.forEach(c => { c.style.width = cfg.cardW + 'px'; c.style.height = cfg.cardH + 'px'; });
+                    layout(pos);
+                });
+                ro.observe(root);
+
+                // Init card sizes
+                cards.forEach(c => { c.style.width = cfg.cardW + 'px'; c.style.height = cfg.cardH + 'px'; });
+
+                // Wheel
+                root.addEventListener('wheel', e => {
+                    e.preventDefault();
+                    if (tween) tween.kill();
+                    const raw = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+                    const delta = e.deltaMode === 1 ? raw * 24 : raw;
+                    pos += clamp(delta / (cfg.cardW * 0.9 * scale), -0.6, 0.6);
+                    layout(pos);
+                    if (wheelTimer) clearTimeout(wheelTimer);
+                    wheelTimer = setTimeout(() => setFocus(Math.round(pos), true), 130);
+                }, { passive: false });
+
+                // Drag
+                const stepPx = () => Math.max(cfg.cardW * 0.55 * scale, 40);
+                root.addEventListener('pointerdown', e => {
+                    if (tween) tween.kill();
+                    drag = { x: e.clientX, startPos: pos, lastX: e.clientX, lastT: performance.now(), v: 0, moved: false };
+                });
+                root.addEventListener('pointermove', e => {
+                    if (!drag) return;
+                    const dx = e.clientX - drag.x;
+                    if (!drag.moved && Math.abs(dx) > 4) { drag.moved = true; root.setPointerCapture(e.pointerId); }
+                    if (!drag.moved) return;
+                    const now = performance.now();
+                    const dt = Math.max(now - drag.lastT, 1);
+                    drag.v = (e.clientX - drag.lastX) / dt;
+                    drag.lastX = e.clientX; drag.lastT = now;
+                    pos = drag.startPos - dx / stepPx();
+                    layout(pos);
+                });
+                window.addEventListener('pointerup', () => {
+                    if (!drag) return;
+                    if (drag.moved) setFocus(Math.round(pos - (drag.v * 180) / stepPx()), true);
+                    drag = null;
+                });
+
+                // Click on card
+                root.addEventListener('click', e => {
+                    if (drag && drag.moved) return;
+                    const card = e.target.closest('.dc-card');
+                    if (!card) return;
+                    const idx = Array.from(cards).indexOf(card);
+                    if (idx >= 0) setFocus(idx, true);
+                });
+
+                // Arrows
+                document.getElementById('certPrev').addEventListener('click', () => navigateBy(-1));
+                document.getElementById('certNext').addEventListener('click', () => navigateBy(1));
+
+                // Keyboard
+                root.addEventListener('keydown', e => {
+                    if (e.key === 'ArrowLeft') { e.preventDefault(); navigateBy(-1); }
+                    else if (e.key === 'ArrowRight') { e.preventDefault(); navigateBy(1); }
+                });
+
+                // Init
+                layout(pos);
+                updateUI();
+
+                // Cleanup
+                window.addEventListener('beforeunload', () => { if (tween) tween.kill(); });
+            })();
+
+            updateActiveNav(); updateBackToTop();
+        })();
+    </script>
+    </body>
+</html>
